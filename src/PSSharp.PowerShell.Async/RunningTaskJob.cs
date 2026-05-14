@@ -6,6 +6,8 @@ namespace PSSharp.PowerShell.Async
 {
     internal class RunningTaskJob : TaskJob
     {
+        public int TaskId => Task.Id;
+
         public static RunningTaskJob Create(Task task) => new RunningTaskJob(task);
 
         public static RunningTaskJob<T> Create<T>(Task<T> task) => new RunningTaskJob<T>(task);
